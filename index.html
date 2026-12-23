@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b22">
+  <title>Kingpiece | Local match</title>
+  <link rel="stylesheet" href="/client/style.css">
+  <link rel="icon" href="/king.png">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <filter id="blueMark" color-interpolation-filters="sRGB"><feColorMatrix values=".149 0 0 0 0 0 .49 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>
+  <filter id="redMark" color-interpolation-filters="sRGB"><feColorMatrix values=".98 0 0 0 0 0 .263 0 0 0 0 0 .278 0 0 0 0 0 1 0"/></filter>
+  <symbol id="crown" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 6l5.5 4L12 3l4.5 7L22 6l-2.5 11h-15zM5 19h14v2H5z"/></symbol>
+  <symbol id="flipIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 2m0-6v6h-6m6 5a8 8 0 0 1-14 3l-2-2m0 6v-6h6"/></symbol>
+  <symbol id="newIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></symbol>
+  <symbol id="deck" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header>
+  <h1><svg><use href="#crown"/></svg>Kingpiece</h1>
+  <button id="phase" aria-label="End Decree" title="Drag onto the board to end Decree"><svg viewBox="0 0 24 24"><path d="M4 12h13m-6-6 6 6-6 6M21 5v14"/></svg></button>
+  <button id="side" title="Switch drag side"></button>
+  <button id="sound" aria-label="Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+    <path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+    <path class="muted" d="m16 9 6 6m0-6-6 6"/>
+  </svg></button>
+  <button id="flip" aria-label="Flip board" title="Flip board"><svg><use href="#flipIcon"/></svg></button>
+  <button id="reset" aria-label="New match" title="New match"><svg><use href="#newIcon"/></svg></button>
+</header>
+<main>
+  <div id="opponent" aria-label="Opponent hand"></div>
+  <section class="arena" aria-label="Battlefield">
+    <div class="player" id="top"></div>
+    <div id="board" aria-label="Game board"></div>
+    <div class="player" id="bottom"></div>
+  </section>
+  <aside>
+    <div id="hint" aria-live="polite"></div>
+    <div id="choices"></div>
+    <section class="tray">
+      <button id="prev" aria-label="Previous cards">&lsaquo;</button>
+      <div id="hand"></div>
+      <button id="next" aria-label="Next cards">&rsaquo;</button>
+    </section>
+  </aside>
+</main>
+<div id="drag" hidden>
+  <div id="floating"></div>
+  <svg id="pointer" viewBox="0 0 18 32"><path d="M9 1L17 29 9 23 1 29Z"/></svg>
+  <svg id="attackArrow" aria-hidden="true"><path/></svg>
+</div>
+<div id="notice" role="status" hidden></div>
+<dialog id="gameOver" aria-labelledby="winner" aria-describedby="loss">
+  <form method="dialog">
+    <h3 id="winner"></h3>
+    <p id="loss"></p>
+    <button>View board</button> <button type="button" id="newMatch">New match</button>
+  </form>
+</dialog>
+<dialog id="confirm"><form method="dialog"><h3>Start a new match?</h3><p>This clears the board and both hands.</p>
+<label>Both decks <select id="preset"><option value="starter">Starter</option><option value="tactics">Tactics</option><option value="siege">Siege</option></select></label>
+<button value="cancel">Cancel</button> <button value="yes">New match</button></form></dialog>
+<dialog id="preview" aria-label="Card preview">
+  <form method="dialog">
+    <button id="face" aria-label="Close card"></button>
+    <section><small>Card preview</small><div id="details"></div><button>Close</button></section>
+  </form>
+</dialog>
+<script type="module" src="/client/main.ts"></script>
+</body></html>
